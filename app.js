@@ -32,7 +32,9 @@
   Pip.idleTimer = undefined;
 
   // Interior draw-area bounds (inside the border stroke) — reused by movement clipping and erase.
-  const D = { x1: 3, y1: 21, x2: 396, y2: 258 };
+  // The HUD and border sit at least 8px inside the display so the screen
+  // bezel doesn't cover them.
+  const D = { x1: 13, y1: 29, x2: 386, y2: 250 };
   // Trail color cycle driven by Knob1 short-press: 3 -> 2 -> 1 -> 0 ...
   const PAL = [3, 2, 1, 0];
   const HILITE = [3, 3, 3, 1];
@@ -54,37 +56,37 @@
 
   function drawStatic() {
     G.clear();
-    G.setColor(3).drawRect(2, 20, 397, 259);
+    G.setColor(3).drawRect(12, 28, 387, 251);
     G.setColor(3)
       .setFontMonofonto16()
       .setFontAlign(0, 0)
-      .drawString('SUKECHI', 200, 10);
-    G.setColor(1).drawString('by Theeohn', 296, 10);
+      .drawString('SUKECHI', 200, 18);
+    G.setColor(1).drawString('by Theeohn', 296, 18);
     G.setColor(3)
       .setFontAlign(-1, 0)
-      .drawString('L.wheel = ^/v', 2, 270)
+      .drawString('L.wheel = ^/v', 22, 262)
       .setFontAlign(1, 0)
-      .drawString('R.wheel = </>', 397, 270);
+      .drawString('R.wheel = </>', 377, 262);
     G.setColor(2)
       .setFontAlign(0, 0)
-      .drawString('Click=shading   Hold=erase', 200, 289);
+      .drawString('Click=shading   Hold=erase', 200, 281);
   }
 
   // Bright right after a save, fades to dim "Autosave" 0.5s later until the next cycle.
   function drawAutosaveIndicator(txt, color) {
     G.setFontMonofonto16();
-    G.setColor(0).fillRect(160 - G.stringWidth('Autosaving') - 2, 0, 160, 19);
-    G.setColor(color).setFontAlign(1, 0).drawString(txt, 160, 10);
+    G.setColor(0).fillRect(160 - G.stringWidth('Autosaving') - 2, 8, 160, 27);
+    G.setColor(color).setFontAlign(1, 0).drawString(txt, 160, 18);
   }
 
   // Shows which of the four shades is currently active. Redrawn only on color change.
   function drawShadeIndicator() {
     G.setFontMonofonto16();
     const w = G.stringWidth('Shade 0') / 2 + 2;
-    G.setColor(0).fillRect(200 - w, 261, 200 + w, 279);
+    G.setColor(0).fillRect(200 - w, 253, 200 + w, 271);
     G.setColor(3)
       .setFontAlign(0, 0)
-      .drawString('Shade ' + PAL[colorIdx], 200, 270);
+      .drawString('Shade ' + PAL[colorIdx], 200, 262);
   }
 
   function saveScreen() {
